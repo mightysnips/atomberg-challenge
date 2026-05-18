@@ -10,6 +10,8 @@ const demoUsers = [
 ];
 
 const handler = NextAuth({
+  secret: process.env.NEXTAUTH_SECRET,
+  debug: process.env.NODE_ENV !== 'production',
   providers: [
     CredentialsProvider({
       name: "Atomberg Identity",
