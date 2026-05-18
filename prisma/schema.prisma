@@ -1,0 +1,35 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// ... keep your User and Goal models below this ...
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("Employee") // Employee, Manager, Admin
+  goals     Goal[]
+  managerId String?
+}
+
+model Goal {
+  id          String   @id @default(cuid())
+  title       String
+  area        String
+  uom         String
+  weight      Int
+  target_val  Float
+  actual_val  Float    @default(0)
+  status      String   @default("Not Started")
+  isShared    Boolean  @default(false)
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  createdAt   DateTime @default(now())
+}
