@@ -1,6 +1,6 @@
 # AtomQuest Pro
 
-An internal goal-tracking and performance dashboard built with **Next.js**. Employees set and track goals, earn achievements, and see analytics. Managers can export reports as PDF.
+An internal goal-tracking and performance dashboard built with **Next.js**. Employees set and track goals, earn achievements, and see analytics. Reports can be previewed and exported as PDF.
 
 ## Features
 
