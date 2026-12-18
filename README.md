@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AtomQuest Pro
 
-## Getting Started
+An internal goal-tracking and performance dashboard built with **Next.js**. Employees set and track goals, earn achievements, and see analytics. Managers can export reports as PDF.
 
-First, run the development server:
+## Features
+
+- **Goals:** create, edit and track goals with progress cards and a goal modal.
+- **Analytics dashboard:** charts summarising progress across goals.
+- **Achievements:** an achievement tracker that rewards milestones (with confetti).
+- **Notifications panel** for updates.
+- **PDF export:** preview and export reports.
+- **Role-based login** with NextAuth.js.
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Framework | Next.js (App Router), React, TypeScript |
+| Auth | NextAuth.js (credentials provider) |
+| Data | Prisma ORM with PostgreSQL |
+| UI | Tailwind CSS, Framer Motion, Lucide icons |
+
+## Getting started
+
+1. Install dependencies and set environment variables (for example `DATABASE_URL` and `NEXTAUTH_SECRET`).
+2. Apply the database schema:
 
 ```bash
+npm install
+npx prisma migrate dev
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Security note
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Demo accounts are defined in the credentials provider in `app/api/auth/[...nextauth]/route.ts`. They are for demonstration only. Before any real use, move users and passwords into the database and hash them with `bcrypt`.
